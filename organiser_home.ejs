@@ -1,0 +1,42 @@
+<% var title = "Organiser Home Page"; %>
+
+<div class="fade-in">
+  <h2 class="mb-3"><%= settings.site_name %></h2>
+  <p class="text-muted mb-4"><%= settings.site_description %></p>
+  <a href="/organiser/settings" class="btn btn-outline-dark mb-3">Site Settings</a>
+  <a href="/organiser/create" class="btn btn-success mb-3 ms-2">Create Event</a>
+  <hr>
+
+  <h4>Published Events</h4>
+  <ul class="list-group mb-4">
+    <% publishedEvents.forEach(event => { %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div><strong><%= event.title %></strong> – <%= event.date %></div>
+        <div>
+          <a href="/attendee/event/<%= event.id %>" class="btn btn-sm btn-outline-primary">Link</a>
+          <form method="POST" action="/organiser/delete/<%= event.id %>" class="d-inline">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+
+  <h4>Draft Events</h4>
+  <ul class="list-group">
+    <% draftEvents.forEach(event => { %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div><strong><%= event.title %></strong> – <%= event.date %></div>
+        <div>
+          <a href="/organiser/edit/<%= event.id %>" class="btn btn-sm btn-outline-secondary">Edit</a>
+          <form method="POST" action="/organiser/publish/<%= event.id %>" class="d-inline">
+            <button class="btn btn-sm btn-outline-success">Publish</button>
+          </form>
+          <form method="POST" action="/organiser/delete/<%= event.id %>" class="d-inline">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</div>

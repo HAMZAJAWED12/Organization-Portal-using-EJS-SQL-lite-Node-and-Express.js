@@ -1,0 +1,33 @@
+<% var title = "Draft Events"; %>
+
+<div class="fade-in">
+  <h2 class="mb-4">Draft Events</h2>
+
+  <% if (events.length === 0) { %>
+    <p class="text-muted">No draft events available.</p>
+  <% } else { %>
+    <ul class="list-group">
+      <% events.forEach(event => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div class="me-3">
+            <h5 class="fw-bold mb-1"><%= event.title %></h5>
+            <p class="mb-1 text-muted small">Date: <%= event.event_date %></p>
+          </div>
+          <div class="btn-group">
+            <a href="/organiser/edit/<%= event.id %>" class="btn btn-outline-primary btn-sm">Edit</a>
+            <form action="/organiser/publish/<%= event.id %>" method="POST" class="d-inline">
+              <button class="btn btn-outline-success btn-sm" onclick="return confirm('Publish this event?')">Publish</button>
+            </form>
+            <form action="/organiser/delete/<%= event.id %>" method="POST" class="d-inline">
+              <button class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete this event?')">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <div class="mt-4">
+    <a href="/organiser" class="btn btn-outline-secondary">Back</a>
+  </div>
+</div>

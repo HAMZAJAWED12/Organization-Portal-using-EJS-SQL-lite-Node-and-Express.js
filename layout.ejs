@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= typeof title !== 'undefined' ? title : 'Event Manager' %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #F1F5F9;
+      color: #1E293B;
+    }
+
+    .navbar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .navbar-brand {
+      color: #4F46E5 !important;
+    }
+
+    .nav-link.active {
+      font-weight: bold;
+      color: #4F46E5 !important;
+    }
+
+    .btn-primary {
+      background-color: #4F46E5;
+      border-color: #4F46E5;
+    }
+
+    .btn-outline-primary {
+      color: #4F46E5;
+      border-color: #4F46E5;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #4F46E5;
+      color: #fff;
+    }
+
+    .card {
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.08);
+    }
+
+    .btn, .nav-link {
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-link:hover {
+      color: #4F46E5 !important;
+    }
+
+    .nav-link.active {
+      font-weight: bold;
+      border-bottom: 2px solid #4F46E5;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease-in-out both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      font-size: 0.875rem;
+      color: #6B7280;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">Event Manager</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/organiser">Organiser</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/attendee">Attendee</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Body -->
+  <main class="container py-5 flex-grow-1">
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-muted">
+    © 2025 Hamza's, Inc. — All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

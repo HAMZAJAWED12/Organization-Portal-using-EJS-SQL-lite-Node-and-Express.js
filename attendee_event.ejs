@@ -1,0 +1,128 @@
+<% var title = "Book Tickets"; %>
+
+<div class="fade-in">
+  <h2 class="mb-4">Book Tickets</h2>
+
+  <%
+    const fullLeft = (event.full_price_count || 0) - (fullBooked || 0);
+    const concessionLeft = (event.concession_count || 0) - (concessionBooked || 0);
+    const noTicketsLeft = fullLeft <= 0 && concessionLeft <= 0;
+  %>
+
+  <% if (query.booked) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      Booking confirmed for <strong><%= query.people %></strong> <%= query.people > 1 ? 'people' : 'person' %>.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% } %>
+
+  <!-- Event Info -->
+  <div class="card mb-4 shadow-sm p-4">
+    <h5 class="fw-bold"><%= event.title %></h5>
+    <p><%= event.description %></p>
+    <p class="text-muted">Date: <%= event.event_date %></p>
+    <p>
+      <strong>Remaining Full Price:</strong> <%= fullLeft %><br>
+      <strong>Remaining Concession:</strong> <%= concessionLeft %><br>
+      <strong>Full Price:</strong> £<%= event.full_price_amount %><br>
+      <strong>Concession:</strong> £<%= event.concession_amount %>
+    </p>
+  </div>
+
+  <% if (noTicketsLeft) { %>
+    <div class="alert alert-warning">Sorry, this event is fully booked.</div>
+    <a href="/attendee" class="btn btn-outline-secondary">Back</a>
+  <% } else { %>
+    <form method="POST" action="/attendee/event/<%= event.id %>/book" class="card p-4 shadow-sm" id="bookingForm">
+      <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" name="attendee_name" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Student ID</label>
+        <input type="text" name="student_id" class="form-control" required>
+      </div>
+
+      <!-- Ticket Options -->
+      <div class="mb-3">
+        <label class="form-label">Booking For</label><br>
+
+        <% if (fullLeft > 0) { %>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="num_people" id="onePerson" value="1" checked>
+            <label class="form-check-label" for="onePerson">1 Person (Full Price)</label>
+          </div>
+        <% } else { %>
+          <span class="badge bg-danger">Full Price Tickets Unavailable</span>
+        <% } %>
+
+        <% if (fullLeft > 0 && concessionLeft > 0) { %>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="num_people" id="twoPerson" value="2">
+            <label class="form-check-label" for="twoPerson">2 People (1 Full + 1 Concession)</label>
+          </div>
+        <% } else { %>
+          <span class="badge bg-warning text-dark ms-2">2-Person Booking Unavailable</span>
+        <% } %>
+      </div>
+
+      <!-- Second Person -->
+      <div id="secondPersonSection" class="border rounded p-3 mb-3 bg-light d-none">
+        <h6>Second Person Details (Concession)</h6>
+        <div class="mb-3">
+          <label class="form-label">Second Person Name</label>
+          <input type="text" name="second_name" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Second Person Phone</label>
+          <input type="text" name="second_phone" class="form-control">
+        </div>
+      </div>
+
+      <!-- Total Price -->
+      <div class="alert alert-info" id="totalPriceBox">
+        <strong>Total:</strong> £<span id="totalPrice"><%= event.full_price_amount %></span>
+      </div>
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="/attendee" class="btn btn-outline-secondary">Back</a>
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+      </div>
+    </form>
+  <% } %>
+
+  <script>
+    window.ticketData = {
+      fullPrice: Number("<%= event.full_price_amount || 0 %>"),
+      concession: Number("<%= event.concession_amount || 0 %>")
+    };
+
+    const fullPrice = window.ticketData.fullPrice;
+    const concession = window.ticketData.concession;
+
+    const oneRadio = document.getElementById('onePerson');
+    const twoRadio = document.getElementById('twoPerson');
+    const secondSection = document.getElementById('secondPersonSection');
+    const totalDisplay = document.getElementById('totalPrice');
+
+    function updateFormView() {
+      if (twoRadio && twoRadio.checked) {
+        secondSection.classList.remove('d-none');
+        totalDisplay.textContent = (fullPrice + concession).toFixed(2);
+      } else {
+        secondSection.classList.add('d-none');
+        totalDisplay.textContent = fullPrice.toFixed(2);
+      }
+    }
+
+    if (oneRadio) oneRadio.addEventListener('change', updateFormView);
+    if (twoRadio) twoRadio.addEventListener('change', updateFormView);
+    window.addEventListener('DOMContentLoaded', updateFormView);
+  </script>
+</div>
