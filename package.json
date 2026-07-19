@@ -1,7 +1,7 @@
 {
-  "name": "cm2040_template",
+  "name": "organization-portal",
   "version": "1.0.0",
-  "description": "A template for the mid-term assignment",
+  "description": "Event manager web app (Node, Express, EJS, SQLite) - CM2040 coursework",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -11,7 +11,7 @@
     "clean-db-win": "del database.db",
     "start": "node index.js"
   },
-  "author": "Simon Katan",
+  "author": "Hamza Jawed",
   "license": "ISC",
   "dependencies": {
     "ejs": "^3.1.8",

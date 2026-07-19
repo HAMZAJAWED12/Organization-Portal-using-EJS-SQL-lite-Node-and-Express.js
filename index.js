@@ -1,9 +1,8 @@
 const express = require('express');
 const app = express();
 const port = 3000;
-const bodyParser = require("body-parser");
 
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'ejs');
 const expressLayouts = require('express-ejs-layouts');
 app.use(expressLayouts);

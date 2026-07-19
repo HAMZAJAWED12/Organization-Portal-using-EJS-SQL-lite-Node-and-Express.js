@@ -1,82 +1,73 @@
-# Event Manager – CM2040 Coursework
+# Event Manager – Organization Portal
 
-This is a full-stack web application developed as part of the CM2040: Databases, Networks and the Web module. It allows organisers to create and manage events, and attendees to book tickets.
+A full-stack event management web application built with Node.js, Express, EJS and SQLite, developed as coursework for CM2040: Databases, Networks and the Web (University of London). Organisers create and publish events; attendees browse published events and book tickets.
 
----
+## Setup
 
-##  Setup Instructions
+1. **Install dependencies**
 
-Follow the steps below to install and run the application:
-
-1. **Install dependencies**  
-   Open a terminal in the project folder and run:
    ```bash
    npm install
    ```
 
-2. **Build the database**  
-   This creates the necessary tables using the schema provided:
+2. **Build the database** (creates `database.db` from the schema in `db/db_schema.sql`; requires the `sqlite3` command-line tool)
+
    ```bash
-   npm run build-db
+   npm run build-db        # macOS / Linux
+   npm run build-db-win    # Windows
    ```
 
-3. **Start the application**  
-   Once setup is complete, launch the server:
+3. **Start the application**
+
    ```bash
    npm start
    ```
 
-4. **Visit the app**  
-   Open your browser and go to:
-   ```
-   http://localhost:3000
-   ```
+4. Open <http://localhost:3000> in your browser.
 
----
+To reset the database, run `npm run clean-db` (or `clean-db-win` on Windows) and then `build-db` again.
 
-##  Project Structure
+## Project structure
 
 ```
-MyMid/
-├── index.js
+├── index.js                 # Express app: middleware, DB connection, route mounting
 ├── package.json
-├── db_schema.sql
-├── README.md
-├── /routes
-│   ├── organiser.js
-│   └── attendee.js
-├── /views
-│   └── *.ejs (UI templates)
-├── /public
-│   └── styles.css (optional)
+├── db/
+│   └── db_schema.sql        # settings, events and bookings tables + seed data
+├── routes/
+│   ├── organiser.js         # organiser dashboard, event CRUD, publish, bookings, settings
+│   └── attendee.js          # attendee home, event pages, ticket booking
+├── views/
+│   └── *.ejs                # EJS templates (layout.ejs + page views)
+└── public/
+    └── main.css             # static assets served by Express
 ```
 
----
+## Libraries used
 
-##  Libraries Used
+- `express` – web server and routing (`express.urlencoded` handles form parsing)
+- `ejs` – templating engine
+- `express-ejs-layouts` – shared layout template support
+- `sqlite3` – embedded SQL database
 
-- `express` – Server routing
-- `ejs` – Templating engine
-- `sqlite3` – Embedded SQL database
-- `express-session` – Session management
-- `body-parser` – Form data parsing
-- `express-ejs-layouts` – Layout template support
-- `nodemon` – (for development only)
+All dependencies are listed in `package.json`.
 
-All packages are listed in `package.json`.
+## Features
 
----
+**Organiser**
 
-##  Features & Extensions
+- Dashboard with site name and description, editable via a site settings page
+- Full event lifecycle: create drafts, edit them, publish, and delete events
+- Two ticket types per event (full price and concession), each with its own quantity and price
+- View all bookings across events, with remaining ticket counts
 
-- View remaining ticket counts
-- 2-person booking support (1 full + 1 concession)
-- Real-time price updates
-- Duplicate booking prevention
-- Fully styled organiser dashboard
-- View all bookings (organiser only)
-- Clean UI/UX with animations, footer, and mobile responsiveness
+**Attendee**
 
----
+- Browse published events, sorted by date
+- Book tickets: single booking (1 full price) or 2-person booking (1 full price + 1 concession)
+- Duplicate booking prevention – one booking per student ID per event, enforced in the app and by a database `UNIQUE` constraint
+- Live remaining-ticket counts and validation messages on the booking page
 
-© 2025 Hamza Jawed. All rights reserved.
+**UI**
+
+- Bootstrap-styled responsive layout with a shared header, footer and navigation
